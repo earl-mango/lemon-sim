@@ -28,6 +28,10 @@
       clearTimeout(scanTimer);
       scanTimer = null;
     }
+    // Cancelling the scan chain also drops the only path that resets `stepping`,
+    // so reset it explicitly. Otherwise pause-during-scan leaves stepping=true
+    // and the next play loop never advances.
+    stepping = false;
   }
 
   function drainScan(onDone: () => void) {
